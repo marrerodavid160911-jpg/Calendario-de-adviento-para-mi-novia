@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calendario Navideño 12 Días - Casa de Adviento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Dancing+Script:wght@600;700&family=Fredoka:wght@600;700&family=Great+Vibes&family=Lobster&family=Lora:ital,wght@0,400;0,600;1,400&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --beige: #f7f1e1;
+    --rosa: #f5c6d2;
+    --rojo: #b82c35;
+    --rojo-oscuro: #78171d;
+    --verde-bosque: #1c4a2c;
+    --verde-oscuro: #102e1b;
+    --madera: #6b3e26;
+    --dorado: #f3c65f;
+    --noche: #161e31;
+
+    --font-romantic: 'Great Vibes', cursive;
+    --font-script: 'Dancing Script', cursive;
+    --font-fun: 'Pacifico', cursive;
+    --font-body: 'Lora', Georgia, serif;
+    --font-num-1: 'Fredoka', sans-serif;
+    --font-num-2: 'Lobster', cursive;
+    --font-num-3: 'Cinzel Decorative', serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+  }
+
+  body, html {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: var(--font-body);
+    background: radial-gradient(circle at top, #1e2842 0%, var(--noche) 100%);
+    overflow-x: hidden;
+    color: var(--beige);
+  }
+
+  /* --- Nieve --- */
+  .snowflake {
+    position: fixed;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) translateX(0); }
+    100% { transform: translateY(105vh) translateX(20px); }
+  }
+
+  /* =========================================================
+     1. PANTALLA INICIAL: CASA DE ADVIENTO
+     ========================================================= */
+  #introScreen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+    cursor: pointer;
+    z-index: 50;
+    padding: 20px;
+    transition: opacity 0.5s ease;
+  }
+
+  .scene-container {
+    position: relative;
+    width: 360px;
+    height: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.55, 0.05, 0.68, 0.19), opacity 1s ease;
+  }
+
+  #introScreen.entering .scene-container {
+    transform: scale(4.8) translateY(-20px) translateZ(100px);
+    opacity: 0;
+  }
+  #introScreen.entering h1,
+  #introScreen.entering .subtitle {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .snow-base {
+    position: absolute;
+    bottom: -12px;
+    width: 390px;
+    height: 35px;
+    background: radial-gradient(ellipse at center, #ffffff 60%, #cbd9e8 100%);
+    border-radius: 50%;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    z-index: 1;
+  }
+
+  .advent-house {
+    position: relative;
+    width: 330px;
+    height: 290px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    transform-style: preserve-3d;
+    z-index: 2;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    border-radius: 4px;
+  }
+
+  .house-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 125px;
+    height: 295px;
+    background: linear-gradient(180deg, var(--rojo), var(--rojo-oscuro));
+    border-left: 3px solid #5a1116;
+    border-right: 3px solid #5a1116;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-style: preserve-3d;
+  }
+
+  .roof-center {
+    position: absolute;
+    top: -55px;
+    left: -12px;
+    width: 0;
+    height: 0;
+    border-left: 75px solid transparent;
+    border-right: 75px solid transparent;
+    border-bottom: 55px solid #2d1416;
+    z-index: 10;
+  }
+  .roof-center::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -75px;
+    width: 0;
+    height: 0;
+    border-left: 75px solid transparent;
+    border-right: 75px solid transparent;
+    border-bottom: 15px solid #ffffff;
+  }
+
+  .attic-window {
+    position: absolute;
+    top: 15px;
+    width: 26px;
+    height: 38px;
+    background: radial-gradient(circle, #fff3b0 30%, #f5b041 100%);
+    border: 3px solid var(--beige);
+    border-radius: 13px 13px 2px 2px;
+    box-shadow: 0 0 12px rgba(255, 220, 115, 0.8);
+  }
+
+  .center-wreath {
+    position: absolute;
+    top: 64px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 7px solid #195228;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .center-wreath::after {
+    content: "🎀";
+    font-size: 14px;
+    position: absolute;
+    top: -5px;
+  }
+
+  .house-sign {
+    position: absolute;
+    top: 125px;
+    background: var(--beige);
+    color: var(--rojo-oscuro);
+    border: 1px solid var(--dorado);
+    font-family: var(--font-script);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+
+  .main-entrance {
+    position: absolute;
+    bottom: 0;
+    width: 52px;
+    height: 80px;
+    background: #5a1116;
+    border: 3px solid var(--beige);
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 5px 10px rgba(0,0,0,0.5);
+  }
+  .entrance-door {
+    width: 42px;
+    height: 72px;
+    background: #871a21;
+    border: 1px solid var(--dorado);
+    border-radius: 3px 3px 0 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 12px;
+  }
+  .entrance-wreath { font-size: 14px; }
+
+  .central-stairs {
+    position: absolute;
+    bottom: -10px;
+    width: 62px;
+    height: 24px;
+    background: linear-gradient(180deg, #e3d2bf, #a8947f);
+    border-radius: 2px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+    z-index: 12;
+  }
+  .central-stairs::before {
+    content: "";
+    position: absolute;
+    top: 6px; left: 4px; right: 4px; bottom: 0;
+    background: #ffffff;
+    opacity: 0.8;
+  }
+
+  .wing-left, .wing-right {
+    width: 105px;
+    height: 220px;
+    background: linear-gradient(180deg, var(--verde-bosque), var(--verde-oscuro));
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-style: preserve-3d;
+  }
+
+  .roof-wing {
+    position: absolute;
+    top: -38px;
+    left: -5px;
+    width: 0;
+    height: 0;
+    border-left: 58px solid transparent;
+    border-right: 58px solid transparent;
+    border-bottom: 38px solid #1a1e1a;
+  }
+  .roof-wing::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: -58px;
+    width: 0;
+    height: 0;
+    border-left: 58px solid transparent;
+    border-right: 58px solid transparent;
+    border-bottom: 10px solid #ffffff;
+  }
+
+  .wing-windows {
+    display: flex;
+    justify-content: space-around;
+    width: 82%;
+    margin-top: 35px;
+  }
+  .window-box {
+    width: 32px;
+    height: 44px;
+    background: radial-gradient(circle, #fff3b0 30%, #f5b041 100%);
+    border: 2px solid var(--beige);
+    border-radius: 3px;
+    box-shadow: 0 0 10px rgba(255, 215, 100, 0.7);
+  }
+
+  .side-door {
+    position: absolute;
+    bottom: 0;
+    width: 38px;
+    height: 60px;
+    background: #143520;
+    border: 2px solid var(--beige);
+    border-radius: 12px 12px 0 0;
+  }
+
+  .tiny-tree-left, .tiny-tree-right {
+    position: absolute;
+    bottom: 0;
+    font-size: 24px;
+    z-index: 15;
+  }
+  .tiny-tree-left { left: -16px; }
+  .tiny-tree-right { right: -16px; }
+
+  #introScreen h1 {
+    font-family: var(--font-romantic);
+    background: linear-gradient(90deg, #ffd1dc, #ffe680, #ffb3c6, #fff0b3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 3rem;
+    font-weight: 400;
+    margin: 28px 15px 2px;
+    text-align: center;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.65));
+  }
+  .subtitle {
+    font-family: var(--font-script);
+    color: #ffd6e0;
+    font-size: 1.45rem;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.75; }
+    50% { opacity: 1; }
+  }
+
+  /* =========================================================
+     2. PANTALLA INTERIOR: PUERTA 3D Y CAJA DE REGALO
+     ========================================================= */
+  #doorScreen {
+    display: none;
+    min-height: 100vh;
+    background: radial-gradient(circle at center, #fce4ec 0%, var(--rosa) 100%);
+    color: var(--rojo-oscuro);
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 15px 60px;
+    animation: fadeInScreen 0.7s ease;
+    transition: background 0.5s ease, color 0.4s ease;
+  }
+
+  /* Tema especial del Día 15 en pantalla interior */
+  #doorScreen.day15-theme {
+    background: radial-gradient(circle at top, #3b1c5e 0%, #1a102b 100%);
+    color: #ffe8a3;
+  }
+  #doorScreen.day15-theme #instructionText {
+    color: #ffd680;
+  }
+  #doorScreen.day15-theme #dayTitle {
+    background: linear-gradient(90deg, #ffe680, #ffd1dc, #f3c65f, #fff0b3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+  }
+
+  @keyframes fadeInScreen {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  #previewToggleBtn {
+    font-family: var(--font-script);
+    background: rgba(255, 255, 255, 0.9);
+    color: #8e24aa;
+    border: 1.5px solid #ba68c8;
+    border-radius: 16px;
+    padding: 5px 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 14px;
+  }
+
+  #daySelector {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 560px;
+    margin-bottom: 18px;
+    padding: 4px;
+  }
+
+  .day-pill {
+    font-family: var(--font-num-1);
+    background: var(--beige);
+    color: var(--day-color, var(--rojo));
+    border: 2px solid var(--day-color, var(--rojo));
+    border-radius: 22px;
+    padding: 6px 13px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, color 0.2s, box-shadow 0.2s;
+  }
+  .day-pill .pill-num {
+    font-family: var(--day-num-font, var(--font-num-1));
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+  }
+  .day-pill:hover:not(.locked) {
+    transform: scale(1.07);
+  }
+  .day-pill.active {
+    background: var(--day-color, var(--rojo));
+    color: #ffffff;
+    transform: scale(1.18);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.22);
+    border-color: #ffffff;
+  }
+  .day-pill.locked {
+    opacity: 0.55;
+    cursor: not-allowed;
+    background: #e8d8dc;
+    border-color: #b58d96;
+    color: #8a646d;
+  }
+
+  #dayTitle {
+    font-family: var(--font-romantic);
+    font-size: 2.7rem;
+    font-weight: 400;
+    margin: 2px 0 4px;
+    text-align: center;
+    background: linear-gradient(90deg, #b71c1c, #ad1457, #1b5e20, #c2185b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 4px rgba(255, 255, 255, 0.7));
+  }
+  #dayTitle .title-num {
+    font-family: var(--font-num-2);
+    font-size: 2.3rem;
+    padding: 0 4px;
+  }
+
+  #instructionText {
+    font-family: var(--font-script);
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    color: #880e4f;
+    min-height: 26px;
+    text-align: center;
+  }
+
+  .door-frame {
+    position: relative;
+    width: 250px;
+    height: 360px;
+    background: #4e2414;
+    padding: 14px 14px 0 14px;
+    border-radius: 16px 16px 4px 4px;
+    box-shadow: 0 18px 35px rgba(110, 25, 35, 0.35);
+    perspective: 1100px;
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .door-frame.day15-frame {
+    background: #2a133d;
+    box-shadow: 0 18px 40px rgba(243, 198, 95, 0.28);
+  }
+
+  .door-interior {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, #fff8e7 10%, #f3d5a5 100%);
+    border-radius: 8px 8px 0 0;
+    box-shadow: inset 0 10px 25px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 28px;
+    overflow: hidden;
+  }
+
+  .door-frame.day15-frame .door-interior {
+    background: radial-gradient(circle at center, #49236e 10%, #190d29 100%);
+  }
+
+  .door-leaf {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: calc(100% - 28px);
+    height: calc(100% - 14px);
+    background: linear-gradient(145deg, var(--rojo) 0%, var(--rojo-oscuro) 100%);
+    border: 3px solid var(--dorado);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    transform-origin: left center;
+    transition: transform 1.1s cubic-bezier(0.35, 0.05, 0.25, 1), background 0.4s ease;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 15px;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.3);
+  }
+
+  .door-frame.day15-frame .door-leaf {
+    background: linear-gradient(145deg, #5e277d 0%, #2b1042 100%);
+    border-color: #ffd56b;
+  }
+
+  .door-frame.door-open .door-leaf {
+    transform: rotateY(-118deg);
+    box-shadow: 15px 5px 25px rgba(0,0,0,0.4);
+  }
+
+  .door-wreath {
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    border: 12px solid #2e7d32;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35), inset 0 0 8px rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 248, 231, 0.92);
+    position: relative;
+  }
+  .door-wreath::after {
+    content: "🎀";
+    position: absolute;
+    bottom: -16px;
+    font-size: 26px;
+  }
+
+  .door-number {
+    font-family: var(--font-num-2);
+    font-size: 2.35rem;
+    font-weight: 400;
+    color: var(--num-color, #d81b60);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    line-height: 1;
+  }
+
+  .door-panel-bottom {
+    font-family: var(--font-script);
+    width: 84%;
+    height: 95px;
+    border: 2px solid rgba(243, 198, 95, 0.75);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffe8a3;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 6px;
+  }
+
+  .door-knob {
+    position: absolute;
+    right: 12px;
+    top: 52%;
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at 30% 30%, #fff0a8, var(--dorado));
+    border-radius: 50%;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  }
+
+  /* --- Caja de Regalo dentro de la puerta --- */
+  #giftBoxContainer {
+    position: relative;
+    width: 120px;
+    height: 110px;
+    cursor: pointer;
+    z-index: 5;
+    animation: gentleBounce 2.2s infinite ease-in-out;
+  }
+
+  #giftBoxContainer.opened {
+    animation: none;
+  }
+
+  @keyframes gentleBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  #box {
+    position: absolute;
+    bottom: 0;
+    left: 5px;
+    width: 110px;
+    height: 78px;
+    background: linear-gradient(135deg, #d93848, #9e1c28);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    z-index: 3;
+    overflow: hidden;
+  }
+  #box::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 100%;
+    background: var(--dorado);
+  }
+
+  #lid {
+    position: absolute;
+    top: 12px;
+    left: 0;
+    width: 120px;
+    height: 24px;
+    background: linear-gradient(135deg, #eb4d5c, #b52432);
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+    z-index: 4;
+    transform-origin: left bottom;
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  #lid::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 100%;
+    background: var(--dorado);
+  }
+  #lid::after {
+    content: "🎀";
+    position: absolute;
+    top: -21px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+  }
+
+  #giftBoxContainer.opened #lid {
+    transform: rotate(-125deg) translate(-10px, -14px);
+  }
+
+  .box-glow {
+    position: absolute;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    width: 90px;
+    height: 90px;
+    background: radial-gradient(circle, rgba(255, 240, 160, 0.95) 0%, rgba(255, 215, 100, 0) 70%);
+    border-radius: 50%;
+    z-index: 2;
+    opacity: 0;
+    transition: all 0.5s ease;
+    pointer-events: none;
+  }
+  #giftBoxContainer.opened .box-glow {
+    transform: translateX(-50%) scale(2.2);
+    opacity: 1;
+  }
+
+  /* =========================================================
+     3. NUEVA VENTANA MODAL CON NIEBLA OSCURA (SURGE DE LA CAJA)
+     ========================================================= */
+  #giftModalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 13, 24, 0.84);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    z-index: 200;
+    display: none;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 35px 16px 60px;
+    opacity: 0;
+    transition: opacity 0.4s ease, background 0.4s ease;
+  }
+
+  #giftModalOverlay.day15-overlay {
+    background: radial-gradient(circle at top, rgba(61, 27, 94, 0.88), rgba(14, 7, 24, 0.94));
+  }
+
+  #giftModalOverlay.visible {
+    display: flex;
+    opacity: 1;
+  }
+
+  #giftModalWindow {
+    width: 100%;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    animation: burstFromGiftBox 0.7s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+  }
+
+  @keyframes burstFromGiftBox {
+    0% {
+      opacity: 0;
+      transform: translateY(180px) scale(0.15);
+    }
+    60% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  #modalImageWrapper {
+    width: fit-content;
+    height: auto;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--beige);
+    border-radius: 18px;
+    border: 4px solid var(--beige);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 25px rgba(243, 198, 95, 0.35);
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  #modalGiftImage {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(440px, 88vw);
+    max-height: 62vh;
+    border-radius: 14px;
+    image-rendering: auto;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+
+  #lowResWarning {
+    display: none;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    line-height: 1.3;
+    color: var(--rojo-oscuro);
+    background: #fff3cd;
+    padding: 6px 10px;
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid #ffeeba;
+  }
+
+  /* --- Disco Girando (Regalo de Canción del Día 15) --- */
+  #modalVinylStage {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    background: linear-gradient(165deg, #2a1440 0%, #160a24 100%);
+    color: #ffe8a3;
+    border: 3px solid #ffd56b;
+    border-radius: 22px;
+    padding: 24px 20px;
+    width: 100%;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 213, 107, 0.32);
+  }
+
+  #vinylDisc {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at center, transparent 0 28px, rgba(255,213,107,0.12) 29px 30px, transparent 31px 44px, rgba(255,255,255,0.08) 45px 46px, transparent 47px 62px, rgba(255,213,107,0.1) 63px 64px, transparent 65px 80px),
+      conic-gradient(from 0deg, #171421, #322447, #120f1c, #442d5e, #171421);
+    border: 4px solid #ffd56b;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 24px rgba(255, 213, 107, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    animation: spinDisc 4.5s linear infinite;
+    animation-play-state: paused;
+  }
+
+  #vinylDisc.spinning {
+    animation-play-state: running;
+  }
+
+  @keyframes spinDisc {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .vinyl-label {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #9c27b0, #f3c65f);
+    border: 3px solid #fffdf7;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #fffdf7;
+    font-family: var(--font-script);
+    font-size: 1.35rem;
+    line-height: 1;
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.35);
+  }
+
+  .vinyl-label::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background: #160a24;
+    border-radius: 50%;
+    margin-top: 3px;
+  }
+
+  #giftAudioPlayer {
+    width: 100%;
+    max-width: 390px;
+    height: 42px;
+    border-radius: 10px;
+  }
+
+  /* --- Cartel del Regalo --- */
+  #modalSignboard {
+    width: 100%;
+    background: linear-gradient(180deg, #fffdf7 0%, var(--beige) 100%);
+    color: #4a1525;
+    border: 3px solid var(--dorado);
+    border-radius: 18px;
+    padding: 24px 22px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    text-align: center;
+    position: relative;
+    transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  /* Cartel especial del Día 15 */
+  #modalSignboard.day15-signboard {
+    background: linear-gradient(180deg, #fff9e8 0%, #f7e9ca 100%);
+    color: #361247;
+    border: 3.5px solid #ffd56b;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 25px rgba(255, 213, 107, 0.35);
+  }
+
+  #modalSignboardHeader {
+    font-family: var(--font-romantic);
+    font-size: 2.3rem;
+    font-weight: 400;
+    background: linear-gradient(90deg, #c62828, #ad1457, #00695c, #6a1b9a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+    border-bottom: 2px dashed rgba(173, 20, 87, 0.25);
+    padding-bottom: 8px;
+  }
+  #modalSignboardHeader .header-num {
+    font-family: var(--font-num-3);
+    font-size: 1.75rem;
+    font-weight: 900;
+    padding: 0 3px;
+  }
+
+  #modalMessageDisplay {
+    font-family: var(--font-script);
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: #3b1224;
+    white-space: pre-wrap;
+    user-select: text;
+    margin-bottom: 18px;
+  }
+
+  /* --- Letra Sincronizada Karaoke (Día 15) --- */
+  #syncedLyricsContainer {
+    display: none;
+    max-height: 330px;
+    overflow-y: auto;
+    padding: 14px 10px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    background: rgba(54, 18, 71, 0.06);
+    border: 1.5px solid rgba(156, 39, 176, 0.22);
+    scroll-behavior: smooth;
+  }
+
+  .lyric-block {
+    padding: 9px 12px;
+    margin: 6px 0;
+    border-radius: 12px;
+    cursor: pointer;
+    opacity: 0.45;
+    transform: scale(0.97);
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .lyric-block:hover {
+    opacity: 0.78;
+    background: rgba(156, 39, 176, 0.08);
+  }
+
+  .lyric-block.past {
+    opacity: 0.6;
+  }
+
+  .lyric-block.active {
+    opacity: 1;
+    transform: scale(1.03);
+    background: linear-gradient(90deg, rgba(156, 39, 176, 0.16), rgba(243, 198, 95, 0.28));
+    box-shadow: 0 4px 14px rgba(106, 27, 154, 0.18);
+    border-left: 4px solid #8e24aa;
+    border-right: 4px solid #f3c65f;
+  }
+
+  .lyric-es {
+    font-family: var(--font-script);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #361247;
+    line-height: 1.3;
+  }
+
+  .lyric-block.active .lyric-es {
+    color: #6a1b9a;
+    text-shadow: 0 1px 6px rgba(243, 198, 95, 0.65);
+  }
+
+  .lyric-en {
+    font-family: var(--font-body);
+    font-style: italic;
+    font-size: 0.96rem;
+    color: #5e3a6e;
+    margin-top: 2px;
+  }
+
+  .lyric-block.active .lyric-en {
+    color: #2c0d3b;
+    font-weight: 600;
+  }
+
+  #modalMessageEditor {
+    display: none;
+    width: 100%;
+    min-height: 130px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid #ad1457;
+    background: #fffdf8;
+    color: #3b1224;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
+    resize: vertical;
+    margin-bottom: 14px;
+    user-select: text;
+  }
+
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-modal {
+    font-family: var(--font-script);
+    border: none;
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  .btn-modal:active {
+    transform: scale(0.96);
+  }
+
+  #closeModalBtn {
+    background: #c2185b;
+    color: white;
+  }
+  #closeModalBtn:hover {
+    background: #880e4f;
+  }
+
+  #editSignBtn {
+    background: #fce4ec;
+    color: #880e4f;
+    border: 1.5px solid #f48fb1;
+  }
+  #editSignBtn:hover {
+    background: #f8bbd0;
+  }
+
+  #saveSignBtn {
+    display: none;
+    background: #2e7d32;
+    color: white;
+  }
+  #saveSignBtn:hover {
+    background: #1b5e20;
+  }
+</style>
+</head>
+<body>
+
+<!-- PANTALLA 1: CASA DE ADVIENTO -->
+<div id="introScreen" role="button" tabindex="0" aria-label="Entrar a la casa navideña de adviento">
+  <div class="scene-container">
+    <div class="advent-house">
+      <div class="wing-left">
+        <div class="roof-wing"></div>
+        <div class="wing-windows">
+          <div class="window-box"></div>
+          <div class="window-box"></div>
+        </div>
+        <div class="side-door"></div>
+        <div class="tiny-tree-left">🎄</div>
+      </div>
+
+      <div class="house-center">
+        <div class="roof-center"></div>
+        <div class="attic-window"></div>
+        <div class="center-wreath"></div>
+        <div class="house-sign">Casa de Adviento</div>
+        <div class="main-entrance">
+          <div class="entrance-door">
+            <div class="entrance-wreath">🎄</div>
+          </div>
+        </div>
+        <div class="central-stairs"></div>
+      </div>
+
+      <div class="wing-right">
+        <div class="roof-wing"></div>
+        <div class="wing-windows">
+          <div class="window-box"></div>
+          <div class="window-box"></div>
+        </div>
+        <div class="side-door"></div>
+        <div class="tiny-tree-right">🎄</div>
+      </div>
+    </div>
+    <div class="snow-base"></div>
+  </div>
+  <h1>Nuestra Casa de Adviento ✨</h1>
+  <div class="subtitle">Haz clic para entrar a nuestra casita mágica</div>
+</div>
+
+<!-- PANTALLA 2: PUERTA 3D Y REGALO INTERIOR -->
+<div id="doorScreen">
+  <button id="previewToggleBtn" type="button">🔒 Modo prueba: protegido</button>
+
+  <div id="daySelector"></div>
+
+  <h2 id="dayTitle">Día <span class="title-num">12</span> de Diciembre</h2>
+  <div id="instructionText">Toca la puerta para abrirla 🚪✨</div>
+
+  <div class="door-frame" id="doorFrame">
+    <div class="door-interior">
+      <div id="giftBoxContainer" role="button" tabindex="0" aria-label="Abrir regalo">
+        <div class="box-glow"></div>
+        <div id="lid"></div>
+        <div id="box"></div>
+      </div>
+    </div>
+
+    <div class="door-leaf" id="doorLeaf">
+      <div class="door-wreath">
+        <span class="door-number" id="doorNumberText">12</span>
+      </div>
+      <div class="door-knob"></div>
+      <div class="door-panel-bottom" id="doorStatusLabel">Toca para abrir</div>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA 3: VENTANA EMERGENTE CON NIEBLA OSCURA, REGALO Y CARTEL -->
+<div id="giftModalOverlay" role="dialog" aria-modal="true">
+  <div id="giftModalWindow">
+    <div id="modalImageWrapper">
+      <img id="modalGiftImage" src="" alt="Sorpresa del regalo" />
+      <div id="lowResWarning">⚠️ Esta imagen tiene muy baja resolución o el archivo está dañado.</div>
+    </div>
+
+    <div id="modalVinylStage">
+      <div id="vinylDisc" aria-label="Disco girando">
+        <div class="vinyl-label">🎵</div>
+      </div>
+      <audio id="giftAudioPlayer" controls preload="auto" playsinline></audio>
+      <p id="lyricsSyncHint" style="margin:0;text-align:center;font-family:var(--font-body);font-size:.85rem;line-height:1.4;color:#f7e8ff;">Pulsa reproducir: la letra se resaltará automáticamente. También puedes tocar cualquier verso para ir a ese momento.</p>
+    </div>
+
+    <div id="modalSignboard">
+      <div id="modalSignboardHeader">🎄 Regalo del Día <span class="header-num">12</span> de Diciembre</div>
+      <div id="modalMessageDisplay"></div>
+      <div id="syncedLyricsContainer" aria-label="Letra sincronizada"></div>
+      <textarea id="modalMessageEditor" placeholder="Escribe aquí tu carta, poema o mensaje para este día..."></textarea>
+
+      <div class="modal-actions">
+        <button id="editSignBtn" class="btn-modal" type="button">✏️ Editar cartel</button>
+        <button id="saveSignBtn" class="btn-modal" type="button">💾 Guardar texto</button>
+        <button id="closeModalBtn" class="btn-modal" type="button">Cerrar regalo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const START_DAY = 12;
+  const END_DAY = 23;
+
+  // Cambia esta contraseña por la que tú quieras para activar el modo prueba en vivo
+  const PREVIEW_PASSWORD = "31801324";
+
+  const dayStyles = [
+    { color: "#d81b60", font: "'Lobster', cursive" },
+    { color: "#00897b", font: "'Fredoka', sans-serif" },
+    { color: "#8e24aa", font: "'Cinzel Decorative', serif" },
+    { color: "#ffd56b", font: "'Cinzel Decorative', serif" }, // Día 15: estilo único dorado
+    { color: "#1e88e5", font: "'Fredoka', sans-serif" },
+    { color: "#d84315", font: "'Lobster', cursive" },
+    { color: "#2e7d32", font: "'Cinzel Decorative', serif" },
+    { color: "#c2185b", font: "'Pacifico', cursive" },
+    { color: "#5e35b1", font: "'Fredoka', sans-serif" },
+    { color: "#00acc1", font: "'Lobster', cursive" },
+    { color: "#ad1457", font: "'Cinzel Decorative', serif" },
+    { color: "#c62828", font: "'Pacifico', cursive" }
+  ];
+
+  // Imágenes de regalo por día (días 12 al 23)
+  const giftImages = [
+    "regalo12.jpg",
+    "regalo13.jpg",
+    "regalo14.jpg",
+    "", // Día 15: regalo especial con disco y canción
+    "regalo16.jpg",
+    "regalo17.jpg",
+    "regalo18.jpg",
+    "regalo19.jpg",
+    "regalo20.jpg",
+    "regalo21.jpg",
+    "regalo22.jpg",
+    "regalo23.jpg"
+  ];
+
+  // Canciones de regalo por día (días 12 al 23)
+  const giftSongs = [
+    "",
+    "",
+    "",
+    "cancion15.mp3", // Día 15
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ];
+
+  // Letra sincronizada del Día 15 calibrada con la grabación enviada
+  const day15SyncedLyrics = [
+    { time: 0, es: "Todo de Mí", en: "All Of Me" },
+    { time: 9, es: "¿Qué haría yo sin tu lengua afilada?", en: "What would I do without your smart mouth?" },
+    { time: 13, es: "Atrayéndome y echándome", en: "Drawing me in and you kicking me out" },
+    { time: 16, es: "Mi cabeza está dando vueltas, no es broma", en: "Got my head spinning, no kidding" },
+    { time: 20, es: "No logro descifrarte", en: "I can't pin you down" },
+    { time: 25, es: "¿Qué pasa por esa mente hermosa?", en: "What's going on in that beautiful mind?" },
+    { time: 29, es: "Estoy en tu viaje mágico y misterioso", en: "I'm on your magical mystery ride" },
+    { time: 33, es: "Y me siento tan mareado, no sé qué me dio", en: "And I'm so dizzy, don't know what hit me" },
+    { time: 37, es: "Pero estaré bien", en: "But I'll be alright" },
+    { time: 41, es: "Mi cabeza está bajo el agua", en: "My head's under water" },
+    { time: 45, es: "Pero respiro sin problema", en: "But I'm breathing fine" },
+    { time: 48, es: "Tú estás loca y yo estoy fuera de mí", en: "You're crazy and I'm out of my mind" },
+    { time: 52, es: "Porque todo de mí", en: "'Cause all of me" },
+    { time: 56, es: "Ama todo de ti", en: "Loves all of you" },
+    { time: 59, es: "Amo tus curvas y todos tus contornos", en: "Love your curves and all your edges" },
+    { time: 63, es: "Todas tus perfectas imperfecciones", en: "All your perfect imperfections" },
+    { time: 67, es: "Dame todo de ti a mí", en: "Give your all to me" },
+    { time: 71, es: "Te daré todo de mí a ti", en: "I'll give my all to you" },
+    { time: 74, es: "Eres mi final y mi comienzo", en: "You're my end and my beginning" },
+    { time: 78, es: "Incluso cuando pierdo, salgo ganando", en: "Even when I lose, I'm winning" },
+    { time: 82, es: "Porque yo te doy todo de mí", en: "'Cause I give you all of me" },
+    { time: 86, es: "Y tú me das todo de ti, oh-oh", en: "And you give me all of you, oh-oh" },
+    { time: 100, es: "¿Cuántas veces tengo que decirte?", en: "How many times do I have to tell you?" },
+    { time: 104, es: "Incluso cuando lloras, eres hermosa", en: "Even when you're crying, you're beautiful too" },
+    { time: 107, es: "El mundo te está castigando, yo te sigo en cada momento", en: "The world is beating you down, I'm around through every mood" },
+    { time: 115, es: "Eres mi ruina, eres mi musa", en: "You're my downfall, you're my muse" },
+    { time: 119, es: "Mi peor distracción, mi ritmo y melodía", en: "My worst distraction, my rhythm and blues" },
+    { time: 122, es: "No puedo dejar de cantar, está sonando", en: "I can't stop singing, it's ringing" },
+    { time: 128, es: "En mi mente para ti", en: "In my head for you" },
+    { time: 132, es: "Mi cabeza está bajo el agua", en: "My head's under water" },
+    { time: 136, es: "Pero respiro sin problema", en: "But I'm breathing fine" },
+    { time: 139, es: "Tú estás loca y yo estoy fuera de mí", en: "You're crazy and I'm out of my mind" },
+    { time: 143, es: "Porque todo de mí", en: "'Cause all of me" },
+    { time: 147, es: "Ama todo de ti", en: "Loves all of you" },
+    { time: 150, es: "Amo tus curvas y todos tus contornos", en: "Love your curves and all your edges" },
+    { time: 154, es: "Todas tus perfectas imperfecciones", en: "All your perfect imperfections" },
+    { time: 158, es: "Dame todo de ti a mí", en: "Give your all to me" },
+    { time: 162, es: "Te daré todo de mí a ti", en: "I'll give my all to you" },
+    { time: 167, es: "Eres mi final y mi comienzo", en: "You're my end and my beginning" },
+    { time: 171, es: "Incluso cuando pierdo, salgo ganando", en: "Even when I lose, I'm winning" },
+    { time: 175, es: "Porque yo te doy todo de mí", en: "'Cause I give you all of me" },
+    { time: 179, es: "Y tú me das todo de ti, oh-oh", en: "And you give me all of you, oh-oh" },
+    { time: 189, es: "Dame todo de ti, oh", en: "Give me all of you, oh" },
+    { time: 193, es: "Cartas sobre la mesa", en: "Cards on the table" },
+    { time: 196, es: "Los dos estamos mostrando corazones", en: "We're both showing hearts" },
+    { time: 200, es: "Arriesgándolo todo, aunque sea difícil", en: "Risking it all, though it's hard" },
+    { time: 204, es: "Porque todo de mí", en: "'Cause all of me" },
+    { time: 208, es: "Ama todo de ti", en: "Loves all of you" },
+    { time: 211, es: "Amo tus curvas y todos tus contornos", en: "Love your curves and all your edges" },
+    { time: 215, es: "Todas tus perfectas imperfecciones", en: "All your perfect imperfections" },
+    { time: 219, es: "Dame todo de ti a mí", en: "Give your all to me" },
+    { time: 223, es: "Te daré todo de mí a ti", en: "I'll give my all to you" },
+    { time: 228, es: "Eres mi final y mi comienzo", en: "You're my end and my beginning" },
+    { time: 232, es: "Incluso cuando pierdo, salgo ganando", en: "Even when I lose, I'm winning" },
+    { time: 236, es: "Porque yo te doy todo de mí", en: "'Cause I give you all of me" },
+    { time: 243, es: "Y tú me das todo de ti", en: "And you give me all of you" },
+    { time: 250, es: "Yo te doy todo de mí", en: "I give you all of me" },
+    { time: 258, es: "Y tú me das todo de ti, oh", en: "And you give me all of you, oh" }
+  ];
+
+  const defaultGiftsText = [
+    "El primer regalo es nuestra primera foto por que queria recordarla, quien diria que en ese momento ya nos gustabamos pero ninguno de los dos lo queria decir y aun lo negabamos jajaja.",
+    "Un pequeño poema que expresa lo que te digo todos los dias, que te amo con todo mi corazon y toda mi alma.",
+    "Un pequeño pasaje biblico que quiero que nos resguarde siempre,   1corintios cap13 4-8 El amor es sufrido, es benigno; el amor no tiene envidia, el amor no es jactancioso, no se envanece; no hace nada indebido, no busca lo suyo, no se irrita, no guarda rencor; no se goza de la injusticia, mas se goza de la verdad. Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta. El amor nunca deja de ser.",
+    day15SyncedLyrics.map(l => `${l.es}\n${l.en}`).join("\n\n"),
+    "la franela que ya te va marcando como coriana jaja.",
+    "Un trululu para endulsar el dia.",
+    "Otra franela para que no vuelvas a decir que no tienes franelas del mjs.",
+    "Un Chuchito aventuras para que te acompañe siempre.",
+    "Para completar la decoracion.",
+    "quise reunir mis fotos fav de nosotros y cada una es un momento muy hermoso, espero que llegue el punto que sean tantos los momentos que no seamos capaces de recordarlos todos.",
+    "Dos caramelitos para endulsar el dia jaja.",
+    "Una carta que quiero que leas mañana por la noche ."
+  ];
+
+  const savedGifts = JSON.parse(localStorage.getItem("adviento_mensajes_v3") || "null");
+  const giftsText = Array.isArray(savedGifts) && savedGifts.length === 12 ? savedGifts : [...defaultGiftsText];
+
+  const introScreen = document.getElementById("introScreen");
+  const doorScreen = document.getElementById("doorScreen");
+  const previewToggleBtn = document.getElementById("previewToggleBtn");
+  const daySelector = document.getElementById("daySelector");
+  const dayTitle = document.getElementById("dayTitle");
+  const instructionText = document.getElementById("instructionText");
+  const doorFrame = document.getElementById("doorFrame");
+  const doorLeaf = document.getElementById("doorLeaf");
+  const doorNumberText = document.getElementById("doorNumberText");
+  const doorStatusLabel = document.getElementById("doorStatusLabel");
+  const giftBoxContainer = document.getElementById("giftBoxContainer");
+
+  const giftModalOverlay = document.getElementById("giftModalOverlay");
+  const giftModalWindow = document.getElementById("giftModalWindow");
+  const modalImageWrapper = document.getElementById("modalImageWrapper");
+  const modalGiftImage = document.getElementById("modalGiftImage");
+  const lowResWarning = document.getElementById("lowResWarning");
+
+  const modalVinylStage = document.getElementById("modalVinylStage");
+  const vinylDisc = document.getElementById("vinylDisc");
+  const giftAudioPlayer = document.getElementById("giftAudioPlayer");
+
+  const modalSignboard = document.getElementById("modalSignboard");
+  const modalSignboardHeader = document.getElementById("modalSignboardHeader");
+  const modalMessageDisplay = document.getElementById("modalMessageDisplay");
+  const syncedLyricsContainer = document.getElementById("syncedLyricsContainer");
+  const modalMessageEditor = document.getElementById("modalMessageEditor");
+  const editSignBtn = document.getElementById("editSignBtn");
+  const saveSignBtn = document.getElementById("saveSignBtn");
+  const closeModalBtn = document.getElementById("closeModalBtn");
+
+  let previewAllUnlocked = false;
+  let selectedDay = START_DAY;
+  let activeLyricIndex = -1;
+
+  function getMaxUnlockedDay() {
+    if (previewAllUnlocked) return END_DAY;
+    const now = new Date();
+    const month = now.getMonth() + 1;
+    const day = now.getDate();
+
+    if (month === 12) {
+      if (day < START_DAY) return 0;
+      if (day > END_DAY) return END_DAY;
+      return day;
+    }
+    return 0;
+  }
+
+  function applyDay15Theme(isDay15) {
+    doorScreen.classList.toggle("day15-theme", isDay15);
+    doorFrame.classList.toggle("day15-frame", isDay15);
+    giftModalOverlay.classList.toggle("day15-overlay", isDay15);
+    modalSignboard.classList.toggle("day15-signboard", isDay15);
+  }
+
+  function buildSyncedLyricsUI() {
+    syncedLyricsContainer.innerHTML = "";
+    activeLyricIndex = -1;
+
+    day15SyncedLyrics.forEach((item, idx) => {
+      const block = document.createElement("div");
+      block.className = "lyric-block";
+      block.dataset.index = idx;
+
+      const esDiv = document.createElement("div");
+      esDiv.className = "lyric-es";
+      esDiv.textContent = item.es;
+
+      const enDiv = document.createElement("div");
+      enDiv.className = "lyric-en";
+      enDiv.textContent = item.en;
+
+      block.appendChild(esDiv);
+      block.appendChild(enDiv);
+
+      block.addEventListener("click", () => {
+        if (giftAudioPlayer.currentSrc || giftAudioPlayer.src) {
+          giftAudioPlayer.currentTime = item.time;
+          updateSyncedLyrics(item.time);
+          // Si la canción ya estaba sonando, continúa desde el verso seleccionado.
+          if (!giftAudioPlayer.paused) {
+            giftAudioPlayer.play().catch(() => {});
+          }
+        }
+      });
+
+      syncedLyricsContainer.appendChild(block);
+    });
+  }
+
+  function updateSyncedLyrics(currentTime) {
+    if (selectedDay !== 15 || syncedLyricsContainer.style.display === "none") return;
+
+    let currentIdx = 0;
+    for (let i = 0; i < day15SyncedLyrics.length; i++) {
+      if (currentTime >= day15SyncedLyrics[i].time) {
+        currentIdx = i;
+      } else {
+        break;
+      }
+    }
+
+    if (currentIdx === activeLyricIndex) return;
+    activeLyricIndex = currentIdx;
+
+    const blocks = syncedLyricsContainer.querySelectorAll(".lyric-block");
+    blocks.forEach((el, idx) => {
+      el.classList.toggle("active", idx === currentIdx);
+      el.classList.toggle("past", idx < currentIdx);
+    });
+
+    const activeEl = blocks[currentIdx];
+    if (activeEl) {
+      const targetScroll = activeEl.offsetTop - syncedLyricsContainer.offsetTop - (syncedLyricsContainer.clientHeight / 2) + (activeEl.clientHeight / 2);
+      syncedLyricsContainer.scrollTo({
+        top: Math.max(0, targetScroll),
+        behavior: "smooth"
+      });
+    }
+  }
+
+  // La letra se sincroniza usando el reloj real del reproductor (currentTime).
+  // También se actualiza al pausar, adelantar, retroceder o seleccionar un verso.
+  giftAudioPlayer.addEventListener("timeupdate", () => {
+    updateSyncedLyrics(giftAudioPlayer.currentTime);
+  });
+
+  giftAudioPlayer.addEventListener("seeked", () => {
+    updateSyncedLyrics(giftAudioPlayer.currentTime);
+  });
+
+  giftAudioPlayer.addEventListener("loadedmetadata", () => {
+    updateSyncedLyrics(giftAudioPlayer.currentTime || 0);
+  });
+
+  giftAudioPlayer.addEventListener("play", () => {
+    vinylDisc.classList.add("spinning");
+    updateSyncedLyrics(giftAudioPlayer.currentTime);
+  });
+
+  giftAudioPlayer.addEventListener("pause", () => {
+    vinylDisc.classList.remove("spinning");
+    updateSyncedLyrics(giftAudioPlayer.currentTime);
+  });
+
+  giftAudioPlayer.addEventListener("ended", () => {
+    vinylDisc.classList.remove("spinning");
+    updateSyncedLyrics(giftAudioPlayer.duration || giftAudioPlayer.currentTime);
+  });
+
+  modalGiftImage.addEventListener("load", () => {
+    if (modalGiftImage.naturalWidth > 0 && modalGiftImage.naturalWidth < 300) {
+      modalGiftImage.style.maxWidth = modalGiftImage.naturalWidth + "px";
+      lowResWarning.style.display = "block";
+    } else {
+      modalGiftImage.style.maxWidth = "min(440px, 88vw)";
+      lowResWarning.style.display = "none";
+    }
+  });
+
+  modalGiftImage.addEventListener("error", () => {
+    modalImageWrapper.style.display = "none";
+  });
+
+  function renderDayButtons() {
+    const maxUnlocked = getMaxUnlockedDay();
+    daySelector.innerHTML = "";
+
+    for (let d = START_DAY; d <= END_DAY; d++) {
+      const idx = d - START_DAY;
+      const st = dayStyles[idx];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "day-pill";
+      const isLocked = d > maxUnlocked;
+
+      btn.style.setProperty("--day-color", st.color);
+      btn.style.setProperty("--day-num-font", st.font);
+
+      if (isLocked) {
+        btn.innerHTML = `🔒 <span class="pill-num">${d}</span>`;
+      } else {
+        btn.innerHTML = `Día <span class="pill-num">${d}</span>`;
+      }
+
+      if (d === selectedDay) btn.classList.add("active");
+      if (isLocked) btn.classList.add("locked");
+
+      btn.addEventListener("click", () => {
+        if (isLocked) {
+          alert(`¡Aún no es ${d} de diciembre! Vuelve ese día para abrir esta puerta 🎄`);
+          return;
+        }
+        selectedDay = d;
+        renderDayButtons();
+        loadDay(d);
+      });
+
+      daySelector.appendChild(btn);
+    }
+  }
+
+  function loadDay(day) {
+    const maxUnlocked = getMaxUnlockedDay();
+    const index = day - START_DAY;
+    const st = dayStyles[index];
+    const isLocked = day > maxUnlocked;
+    const isDay15 = day === 15;
+
+    applyDay15Theme(isDay15);
+
+    doorFrame.classList.remove("door-open");
+    giftBoxContainer.classList.remove("opened");
+    closeGiftModal();
+
+    doorNumberText.textContent = day;
+    doorNumberText.style.setProperty("--num-color", st.color);
+    doorNumberText.style.fontFamily = st.font;
+
+    if (isLocked) {
+      dayTitle.innerHTML = `🔒 Puerta del <span class="title-num" style="color:${st.color};font-family:${st.font}">${day}</span> de Diciembre`;
+      doorStatusLabel.textContent = "Bloqueada";
+      instructionText.textContent = `Disponible el ${day} de diciembre ❄️`;
+      giftBoxContainer.style.display = "none";
+    } else {
+      const prefix = isDay15 ? "✨ Día Especial " : "🎄 Día ";
+      dayTitle.innerHTML = `${prefix}<span class="title-num" style="color:${st.color};font-family:${st.font}">${day}</span> de Diciembre`;
+      doorStatusLabel.textContent = "Toca para abrir";
+      instructionText.textContent = "Toca la puerta para abrirla 🚪✨";
+      giftBoxContainer.style.display = "block";
+    }
+  }
+
+  function openGiftModal(day) {
+    const index = day - START_DAY;
+    const st = dayStyles[index];
+    const isDay15 = day === 15;
+
+    applyDay15Theme(isDay15);
+
+    const headerTitle = isDay15 ? "✨ Regalo Especial del Día " : "🎄 Regalo del Día ";
+    modalSignboardHeader.innerHTML = `${headerTitle}<span class="header-num" style="color:${st.color};font-family:${st.font}">${day}</span> de Diciembre`;
+    modalMessageDisplay.textContent = giftsText[index];
+    modalMessageEditor.value = giftsText[index];
+
+    modalMessageEditor.style.display = "none";
+    saveSignBtn.style.display = "none";
+    lowResWarning.style.display = "none";
+
+    if (isDay15) {
+      modalMessageDisplay.style.display = "none";
+      syncedLyricsContainer.style.display = "block";
+      editSignBtn.style.display = "none";
+      buildSyncedLyricsUI();
+      syncedLyricsContainer.scrollTop = 0;
+      updateSyncedLyrics(0);
+    } else {
+      syncedLyricsContainer.style.display = "none";
+      modalMessageDisplay.style.display = "block";
+      editSignBtn.style.display = "inline-block";
+    }
+
+    const songUrl = giftSongs[index];
+    const imageUrl = giftImages[index];
+
+    giftAudioPlayer.pause();
+    giftAudioPlayer.currentTime = 0;
+    vinylDisc.classList.remove("spinning");
+
+    if (songUrl) {
+      modalImageWrapper.style.display = "none";
+      modalGiftImage.src = "";
+      modalVinylStage.style.display = "flex";
+      // La ruta es relativa al HTML: coloca cancion15.mp3 junto a este archivo.
+      giftAudioPlayer.src = new URL(songUrl, document.baseURI).href;
+      giftAudioPlayer.load();
+      updateSyncedLyrics(0);
+    } else {
+      modalVinylStage.style.display = "none";
+      giftAudioPlayer.removeAttribute("src");
+
+      if (imageUrl) {
+        modalImageWrapper.style.display = "flex";
+        modalGiftImage.src = imageUrl;
+      } else {
+        modalImageWrapper.style.display = "none";
+        modalGiftImage.src = "";
+      }
+    }
+
+    giftModalOverlay.style.display = "flex";
+    giftModalOverlay.scrollTop = 0;
+
+    giftModalWindow.style.animation = "none";
+    void giftModalWindow.offsetWidth;
+    giftModalWindow.style.animation = "burstFromGiftBox 0.7s cubic-bezier(0.22, 1.25, 0.36, 1) forwards";
+
+    requestAnimationFrame(() => {
+      giftModalOverlay.classList.add("visible");
+    });
+  }
+
+  function closeGiftModal() {
+    giftAudioPlayer.pause();
+    try { giftAudioPlayer.currentTime = 0; } catch (e) {}
+    vinylDisc.classList.remove("spinning");
+    giftModalOverlay.classList.remove("visible");
+    setTimeout(() => {
+      if (!giftModalOverlay.classList.contains("visible")) {
+        giftModalOverlay.style.display = "none";
+      }
+    }, 350);
+    giftBoxContainer.classList.remove("opened");
+  }
+
+  introScreen.addEventListener("click", () => {
+    introScreen.classList.add("entering");
+    setTimeout(() => {
+      introScreen.style.display = "none";
+      doorScreen.style.display = "flex";
+      const maxUnlocked = getMaxUnlockedDay();
+      selectedDay = maxUnlocked >= START_DAY ? maxUnlocked : START_DAY;
+      renderDayButtons();
+      loadDay(selectedDay);
+    }, 1100);
+  });
+
+  doorLeaf.addEventListener("click", () => {
+    const maxUnlocked = getMaxUnlockedDay();
+    if (selectedDay > maxUnlocked) {
+      alert(`¡Aún no es ${selectedDay} de diciembre! Vuelve ese día para abrir esta puerta 🎄`);
+      return;
+    }
+
+    const isOpen = doorFrame.classList.toggle("door-open");
+    if (isOpen) {
+      instructionText.textContent = "¡Ahora toca la caja de regalo dentro de la puerta! 🎁";
+    } else {
+      instructionText.textContent = "Toca la puerta para abrirla 🚪✨";
+      closeGiftModal();
+    }
+  });
+
+  giftBoxContainer.addEventListener("click", (e) => {
+    e.stopPropagation();
+    giftBoxContainer.classList.add("opened");
+    instructionText.textContent = "¡Sorpresa abierta! ❤️";
+
+    setTimeout(() => {
+      openGiftModal(selectedDay);
+    }, 320);
+  });
+
+  editSignBtn.addEventListener("click", () => {
+    modalMessageDisplay.style.display = "none";
+    modalMessageEditor.style.display = "block";
+    editSignBtn.style.display = "none";
+    saveSignBtn.style.display = "inline-block";
+    modalMessageEditor.focus();
+  });
+
+  saveSignBtn.addEventListener("click", () => {
+    const index = selectedDay - START_DAY;
+    const updatedText = modalMessageEditor.value.trim();
+    giftsText[index] = updatedText;
+    localStorage.setItem("adviento_mensajes_v3", JSON.stringify(giftsText));
+
+    modalMessageDisplay.textContent = updatedText;
+    modalMessageDisplay.style.display = "block";
+    modalMessageEditor.style.display = "none";
+    editSignBtn.style.display = "inline-block";
+    saveSignBtn.style.display = "none";
+  });
+
+  closeModalBtn.addEventListener("click", () => {
+    closeGiftModal();
+    instructionText.textContent = "¡Toca el regalo dentro de la puerta! 🎁";
+  });
+
+  giftModalOverlay.addEventListener("click", (e) => {
+    if (e.target === giftModalOverlay) {
+      closeGiftModal();
+      instructionText.textContent = "¡Toca el regalo dentro de la puerta! 🎁";
+    }
+  });
+
+  previewToggleBtn.addEventListener("click", () => {
+    if (!previewAllUnlocked) {
+      const inputPass = prompt("Ingresa la contraseña del modo prueba:");
+      if (inputPass === null) return;
+      if (inputPass !== PREVIEW_PASSWORD) {
+        alert("Contraseña incorrecta.");
+        return;
+      }
+      previewAllUnlocked = true;
+      previewToggleBtn.textContent = "🔓 Modo prueba: activado (salir)";
+    } else {
+      previewAllUnlocked = false;
+      previewToggleBtn.textContent = "🔒 Modo prueba: protegido";
+      const realMax = getMaxUnlockedDay();
+      if (realMax >= START_DAY && selectedDay > realMax) {
+        selectedDay = realMax;
+      }
+    }
+
+    renderDayButtons();
+    loadDay(selectedDay);
+  });
+
+  function createSnowflakes() {
+    for (let i = 0; i < 40; i++) {
+      const snowflake = document.createElement('div');
+      snowflake.classList.add('snowflake');
+      const size = Math.random() * 5 + 4;
+      snowflake.style.width = size + "px";
+      snowflake.style.height = size + "px";
+      snowflake.style.left = Math.random() * 100 + "vw";
+      snowflake.style.animationDuration = (5 + Math.random() * 6) + "s";
+      snowflake.style.animationDelay = (Math.random() * 5) + "s";
+      snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+      document.body.appendChild(snowflake);
+    }
+  }
+  createSnowflakes();
+</script>
+
+</body>
+</html>
